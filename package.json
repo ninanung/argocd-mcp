@@ -1,0 +1,54 @@
+{
+  "name": "@seungje.jun/argocd-mcp",
+  "version": "0.1.0",
+  "description": "Argo CD MCP server for checking, syncing, promoting and rolling back apps in natural language",
+  "keywords": [
+    "argocd",
+    "argo-cd",
+    "argo-rollouts",
+    "mcp",
+    "model-context-protocol",
+    "gitops",
+    "claude",
+    "ai"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ninanung/argocd-mcp.git"
+  },
+  "homepage": "https://github.com/ninanung/argocd-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/ninanung/argocd-mcp/issues"
+  },
+  "bin": {
+    "argocd-mcp": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && tsc-alias && chmod +x dist/cli.js",
+    "lint": "eslint src/ test/",
+    "test": "npm run build && tsc -p test && node --test --test-concurrency=1 \"test/*.test.ts\"",
+    "start": "node dist/cli.js",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.1",
+    "@typescript-eslint/parser": "^8.58.1",
+    "eslint": "^10.2.0",
+    "jiti": "^2.6.1",
+    "tsc-alias": "^1.8.16",
+    "typescript": "^5.2.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
